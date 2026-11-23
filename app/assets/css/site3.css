@@ -3,7 +3,6 @@
    et animé avec lenteur. */
 
 :root { --r-s: 14px; --r-m: 22px; --r-l: 34px; --r-xl: 48px; --intro: 0s; }
-html:not(.ts-seen) { --intro: 1.7s; }
 @media (max-width: 700px) { :root { --r-l: 26px; --r-xl: 32px; } }
 
 /* Défilement fluide (Lenis) */
@@ -16,16 +15,6 @@ html.lenis, html.lenis body { height: auto; }
   content: ''; position: fixed; inset: 0; z-index: 140; pointer-events: none; opacity: .055; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
-
-/* ---------- Intro : rideau avec le logo, une seule fois par visite ---------- */
-.ts-curtain { position: fixed; inset: 0; z-index: 400; background: var(--black); display: grid; place-items: center; pointer-events: none; border-radius: 0 0 var(--r-xl) var(--r-xl); animation: curtain-up 2.4s var(--ease) forwards; }
-.ts-curtain img { width: min(280px, 62vw); height: auto; opacity: 0; animation: curtain-logo 1.9s var(--ease) .15s forwards; }
-.ts-curtain i { position: absolute; left: 50%; top: calc(50% + 62px); width: min(180px, 44vw); height: 2px; border-radius: 2px; background: rgba(255, 255, 255, .14); transform: translateX(-50%); overflow: hidden; }
-.ts-curtain i::after { content: ''; display: block; height: 100%; width: 100%; background: var(--champ); transform: scaleX(0); transform-origin: left; animation: curtain-line 1.5s var(--ease) .2s forwards; }
-html.ts-seen .ts-curtain { display: none; }
-@keyframes curtain-up { 0%, 60% { transform: none; } 100% { transform: translateY(-101%); visibility: hidden; } }
-@keyframes curtain-logo { 0% { opacity: 0; transform: translateY(14px) scale(.96); } 35%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-8px); } }
-@keyframes curtain-line { to { transform: scaleX(1); } }
 
 /* ---------- Transition entre pages : rideau marine ---------- */
 .ts-wipe { position: fixed; inset: 0; z-index: 300; background: var(--black); display: grid; place-items: center; transform: translateY(101%); border-radius: var(--r-xl) var(--r-xl) 0 0; transition: transform .58s var(--ease); pointer-events: none; }
@@ -42,9 +31,6 @@ html.ts-seen .ts-curtain { display: none; }
 .split.rv { opacity: 1 !important; transform: none !important; }
 .ts-hero h1, .ts-pagehero h1 { --d: calc(var(--intro) + .3s); }
 .split em, .split .wi { font-style: inherit; }
-/* En attendant le script : le titre du hero reste invisible peu de temps, puis se montre quoi qu'il arrive */
-.js .ts-hero h1:not(.split), .js .ts-pagehero h1:not(.split) { opacity: 0; animation: show-fallback .01s 2.8s forwards; }
-@keyframes show-fallback { to { opacity: 1; } }
 .sw { transition: opacity .25s linear; }
 
 /* ---------- Boutons : pilule, lumière qui suit la souris, effet magnétique ---------- */

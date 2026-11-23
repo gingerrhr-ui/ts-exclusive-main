@@ -353,7 +353,9 @@ body { margin: 0; background: var(--black); }
 .ts-dest .mapcard .pin { fill: var(--navy); transition: r .5s var(--ease), fill .5s; }
 .ts-dest .mapcard .pin.on { fill: var(--champ); }
 .ts-dest .mapcard .ring { fill: none; stroke: var(--champ); stroke-width: 1.2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.ts-dest .mapcard .ring.on { opacity: 1; animation: pulse 2.4s var(--ease) infinite; }
+.ts-dest .mapcard .ring.on { opacity: 1; }
+/* L'animation d'un élément SVG relance une mise en page à chaque image : elle ne tourne que lorsque la carte est à l'écran (classe live) */
+.ts-dest.live .mapcard .ring.on { animation: pulse 2.4s var(--ease) infinite; }
 @keyframes pulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.4); opacity: 0; } }
 
 @media (max-width: 900px) {

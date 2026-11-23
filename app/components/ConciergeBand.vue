@@ -9,7 +9,7 @@ const photo = computed(() => props.service.image || serviceImages[props.service.
 
 <template>
   <section class="ts-concierge">
-    <div class="bgimg" aria-hidden="true"><img :src="sized(photo, 1600)" alt="" loading="lazy" decoding="async"></div>
+    <div class="bgimg" aria-hidden="true"><img v-lazyimg="{ src: sized(photo, 1000), srcset: srcsetOf(photo, [480, 640, 800, 1000, 1400, 1800]) }" :src="BLANK" sizes="100vw" alt="" decoding="async"></div>
     <div class="ts-wrap grid">
       <div class="intro">
         <span v-reveal class="ts-label gold">{{ m.home.apartLabel }}</span>

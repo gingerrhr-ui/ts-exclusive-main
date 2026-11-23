@@ -9,7 +9,7 @@ const points = computed(() => (props.service.bullets || []).map(splitPoint).slic
 
 <template>
   <article class="ts-sblock" :class="{ flip }">
-    <div v-reveal:img class="media"><img :src="sized(photo, 1400)" :alt="service.title" loading="lazy"></div>
+    <div v-reveal:img class="media"><img :src="sized(photo, 800)" :srcset="srcsetOf(photo, [480, 640, 800, 1000, 1400])" sizes="(max-width: 860px) 100vw, 50vw" :alt="service.title" loading="lazy" decoding="async"></div>
     <div class="copy">
       <span v-if="n" v-reveal class="num">{{ String(n).padStart(2, '0') }}</span>
       <h3 v-reveal="0.05"><NuxtLink :to="lp(`/services/${service.slug}`)">{{ service.title }}</NuxtLink></h3>

@@ -10,7 +10,13 @@ usePageSeo(h.value.seoTitle, h.value.seoDesc)
 const apart = computed(() => apartService(content.value.services))
 const tel = computed(() => 'tel:' + String(settings.value.phone || '').replace(/[^+\d]/g, ''))
 
+// Photo du hero : demandée dès le début du HTML (préchargement), avec les mêmes variantes que l'image de la page
+const hero = computed(() => img('home.hero'))
+const heroWidths = [600, 800, 1000, 1400, 1800]
+const HERO_Q = 62 // sous la teinte bleue du hero, une qualité plus basse ne se voit pas et allège la photo d'un tiers
+
 useHead({
+  link: [{ rel: 'preload', as: 'image', href: sized(hero.value, 1000, HERO_Q), imagesrcset: srcsetOf(hero.value, heroWidths, HERO_Q), imagesizes: '100vw', fetchpriority: 'high' }],
   script: [{
     type: 'application/ld+json',
     innerHTML: JSON.stringify({
@@ -24,7 +30,7 @@ useHead({
 
 <template>
   <section class="ts-hero">
-    <div class="bg"><img v-parallax="0.08" :src="img('home.hero')" :alt="m.common.heroAlt" fetchpriority="high"></div>
+    <div class="bg" :style="lqipOf(hero) ? { backgroundImage: `url(${lqipOf(hero)})` } : undefined"><img v-parallax="0.08" :src="sized(hero, 1000, HERO_Q)" :srcset="srcsetOf(hero, heroWidths, HERO_Q)" sizes="100vw" :alt="m.common.heroAlt" fetchpriority="high"></div>
     <div class="tint" aria-hidden="true" />
     <div class="spot" aria-hidden="true" />
     <div class="ts-wrap in">
@@ -38,9 +44,11 @@ useHead({
     </div>
     <NuxtLink :to="lp('/tarifs')" class="offer"><span class="t">{{ h.viewOffer }}</span><i class="ar" /></NuxtLink>
     <div class="ts-wrap ts-hstats">
-      <div v-for="x in h.stats" :key="x.l" class="st"><b v-count>{{ x.v }}</b><span>{{ x.l }}</span></div>
+      <div v-for="x in h.stats" :key="x.l" class="st"><b>{{ x.v }}</b><span>{{ x.l }}</span></div>
     </div>
   </section>
+  <!-- Le serveur place ici le CSS complet du site (le <head> ne contient que le CSS du premier écran) : voir server/plugins/perf-head.ts -->
+  <div hidden data-css-rest v-html="''" />
 
   <section class="ts-pillars">
     <div class="ts-wrap">
@@ -59,21 +67,21 @@ useHead({
     <div class="ts-wrap">
       <h2 class="sr-only">{{ h.servicesTitle }}</h2>
       <div v-reveal class="ts-rule2"><i /><span>{{ h.servicesLabel }}</span><i /></div>
-      <ServiceMosaic :services="content.services" />
+      <LazyServiceMosaic :hydrate-on-visible="{ rootMargin: '300px' }" :services="content.services" />
       <div v-reveal class="ts-more"><NuxtLink :to="lp('/services')" class="ts-btn">{{ m.common.discover }} Services <span class="ts-arr" /></NuxtLink></div>
     </div>
   </section>
 
-  <ConciergeBand v-if="apart" :service="apart" />
+  <LazyConciergeBand v-if="apart" :hydrate-on-visible="{ rootMargin: '300px' }" :service="apart" />
 
   <section class="ts-sec ts-light ts-cloud">
     <div class="ts-wrap">
       <div v-reveal class="ts-rule2"><i /><span>{{ h.blockLabel }}</span><i /></div>
       <div class="ts-duo">
-        <FleetTile :vehicles="content.vehicles" />
+        <LazyFleetTile :hydrate-on-visible="{ rootMargin: '300px' }" :vehicles="content.vehicles" />
         <div class="stack">
           <NuxtLink v-reveal="0.1" :to="lp('/a-propos')" class="ts-tile about" :data-cursor-label="m.common.view">
-            <div class="bgimg"><img :src="img('home.about', 900)" alt="" loading="lazy" decoding="async"></div>
+            <div class="bgimg"><img v-lazyimg="{ src: img('home.about', 900), srcset: srcsetOf(img('home.about'), [480, 640, 900, 1200]) }" :src="BLANK" sizes="(max-width: 760px) 100vw, 40vw" alt="" decoding="async"></div>
             <div class="txt">
               <h3>{{ h.aboutName }}</h3>
               <p>{{ h.aboutText }}</p>
@@ -95,7 +103,7 @@ useHead({
       <div v-reveal class="ts-rule2"><i /><span>{{ h.destLabel }}</span><i /></div>
       <h2 v-reveal="0.1" class="ts-title">{{ h.destTitle1 }} <em>{{ h.destTitle2 }}</em></h2>
     </div>
-    <DestinationExplorer />
+    <LazyDestinationExplorer :hydrate-on-visible="{ rootMargin: '300px' }" />
   </section>
 
   <section id="experience" class="ts-sec ts-light ts-cloud">
@@ -104,7 +112,7 @@ useHead({
         <span v-reveal class="ts-label">{{ h.expLabel }}</span>
         <h2 v-reveal="0.1" class="ts-title">{{ h.expTitle }}</h2>
         <div v-reveal="0.2" class="ts-board" aria-hidden="true">
-          <img :src="img('logo.light')" alt="" width="167" height="30">
+          <img v-lazyimg="{ src: img('logo.light') }" :src="BLANK" alt="" width="167" height="30">
           <b>Tonga soa</b>
           <span>{{ h.board }}</span>
         </div>
@@ -152,5 +160,5 @@ useHead({
     </div>
   </section>
 
-  <FinalCta :line1="h.finalTitle1" :line2="h.finalTitle2" :image="img('home.final')" :primary="h.quote" />
+  <LazyFinalCta :hydrate-on-visible="{ rootMargin: '300px' }" :line1="h.finalTitle1" :line2="h.finalTitle2" :image="img('home.final')" :primary="h.quote" />
 </template>

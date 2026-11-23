@@ -73,7 +73,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   }
 
   function scan() {
-    document.querySelectorAll<HTMLElement>('main .ts-title, main .ts-display, main .ts-pagehero h1, main .ts-final h2').forEach(applySplit)
+    // Les titres du premier écran (hero, ou titre marqué data-nosplit) ne sont pas découpés : le découpage change leur hauteur et décalerait la page : ils sont visibles dès le serveur, sans attendre le script
+    document.querySelectorAll<HTMLElement>('main .ts-title, main .ts-display, main .ts-final h2').forEach((el) => { if (!el.closest('.ts-hero, .ts-pagehero, [data-nosplit]')) applySplit(el) })
     document.querySelectorAll<HTMLElement>('main [data-scrub]').forEach(applyScrub)
     document.querySelectorAll<HTMLElement>('main [data-progress]').forEach(el => progresses.add(el))
     onScroll()
@@ -114,7 +115,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   window.addEventListener('scroll', onScroll, { passive: true })
   window.addEventListener('resize', onScroll, { passive: true })
   // filet de sécurité : tous les titres finissent par apparaître
-  const settle = () => setTimeout(() => pendingSplit.forEach((el) => el.classList.add('is-in')), 5000)
+  const settle = () => setTimeout(() => pendingSplit.forEach((el) => { if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add('is-in') }), 5000)
 
   if (!reduce) {
     nuxtApp.hook('app:mounted', () => setTimeout(() => { scan(); settle() }, 80))

@@ -11,7 +11,7 @@ const withPhoto = computed(() => ['accent', 'mist', 'wide'].includes(props.varia
 <template>
   <article v-reveal="delay || 0" class="ts-tile" :class="variant" :data-cursor-label="m.common.view">
     <span v-if="n" class="num">{{ String(n).padStart(2, '0') }}</span>
-    <div v-if="withPhoto" class="bgimg"><img :src="sized(photo, 1100)" :alt="service.title" loading="lazy" decoding="async"></div>
+    <div v-if="withPhoto" class="bgimg"><img v-lazyimg="{ src: sized(photo, 800), srcset: srcsetOf(photo, [480, 640, 800, 1100]) }" :src="BLANK" sizes="(max-width: 760px) 100vw, 45vw" :alt="service.title" decoding="async"></div>
     <Icon v-if="variant === 'line'" class="art" :name="service.icon || 'car'" :size="150" />
     <div class="txt">
       <h3><NuxtLink :to="lp(`/services/${service.slug}`)" class="stretch">{{ service.title }}</NuxtLink></h3>

@@ -5,8 +5,8 @@
 
 /* Variables posées sur .ts (et non :root) pour ne jamais être écrasées par l'administration */
 .ts {
-  --serif: 'Roboto', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --sans: 'Roboto', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Roboto', 'Roboto Fallback', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sans: 'Roboto', 'Roboto Fallback', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --slab: 'Roboto Slab', Georgia, serif;
   --script: 'Cormorant Garamond', Georgia, serif;
   --steel: #8aa4bd;
@@ -551,7 +551,6 @@
 .ts-step .tag { color: var(--gold-d); }
 .ts-dest .mapcard .pin.on { fill: var(--gold-l); }
 .ts-dest .mapcard .ring { stroke: var(--gold); }
-.ts-curtain i::after { background: var(--gold); }
 .ts-faq summary::after { color: var(--gold-d); }
 .ts-quote { border-top: 2px solid var(--gold); }
 .ts-footer li a:hover { color: var(--gold-d); }
@@ -564,3 +563,24 @@
 /* Accueil : trois chiffres clés (7j/7, 100 %, 24/7), trois colonnes sur grand écran, deux sur mobile */
 .ts-hstats { grid-template-columns: repeat(3, 1fr); }
 @media (max-width: 900px) { .ts-hstats { grid-template-columns: repeat(2, 1fr); } }
+
+/* ============ Performance : le premier écran s'affiche tout de suite ============
+   Plus d'écran d'intro ni de délai : la photo du hero est visible dès le premier affichage (elle ne s'anime plus en fondu),
+   seuls les textes montent doucement, presque aussitôt. Le grain de film (calque plein écran en fusion) est retiré : à peine visible, mais coûteux. */
+.ts-hero .bg img, .ts-pagehero .bg img { animation: none; }
+/* Entrées du hero : simples glissements de 0,25 s, jamais de transparence. Tout est visible et stable dès le premier affichage :
+   l'indice de vitesse (Speed Index) mesure le temps que met le premier écran à se stabiliser. */
+@keyframes rise-t { from { transform: translateY(14px); } to { transform: none; } }
+.ts-hero .kicker, .ts-hero .lead, .ts-hero h1, .ts-hero .cta, .ts-hero .offer, .ts-hstats, .ts-pagehero h1, .ts-pagehero p.ts-subtitle { animation: rise-t .25s var(--ease) 0s both; }
+.ts::after { display: none; }
+
+/* Défilement des partenaires : sa propre couche (animation sur le processeur graphique, aucun recalcul à chaque image),
+   et à l'arrêt tant qu'il n'est pas apparu à l'écran */
+.ts-marquee .track { will-change: transform; }
+.ts-marquee.rv:not(.in) .track { animation-play-state: paused; }
+
+/* Miniature floue de la photo (fond inline du bloc .bg) : calée comme la vraie image, la photo arrive par-dessus */
+.ts-hero .bg, .ts-pagehero .bg { background-size: cover; background-position: 60% 55%; }
+
+/* Page Destinations : miniature floue de la première photo sous les calques d'images */
+.ts-dest .layers { background-size: cover; background-position: center; }

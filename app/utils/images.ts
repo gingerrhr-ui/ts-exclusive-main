@@ -5,11 +5,40 @@ const u = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=cro
 // Largeur utile d'une image : Unsplash la redimensionne, et les images de la médiathèque sont servies en WebP à cette largeur
 // (voir server/api/media/[id].get.ts). Les autres adresses restent inchangées.
 const MEDIA = /^\/api\/media\/(\d+)(?:\.\w+)?$/
-export const sized = (src: string, w: number) => {
-  if (src.includes('images.unsplash.com')) return `${src}&w=${w}`
+// Liste écrite par scripts/prebuild-media.mjs avant la compilation ({ "6": { q: 62, w: [600, 800, …] } }). Absente en développement : {}.
+const staticMedia: Record<string, { q: number; w: number[]; lqip?: string }> =
+  (Object.values(import.meta.glob('./staticMedia.json', { eager: true, import: 'default' }))[0] as any) || {}
+// q : qualité (40 à 85) pour les photos de fond sous une teinte ; par défaut 72 (Unsplash) ou 78 (médiathèque)
+const UNSPLASH = /images\.unsplash\.com\/(photo-[\w-]+)/
+export const sized = (src: string, w: number, q?: number) => {
+  if (src.includes('images.unsplash.com')) {
+    // Photo d'en-tête par défaut : hébergée avec le site depuis la compilation (public/m/u-<photo>-…), sinon chez Unsplash
+    const id = UNSPLASH.exec(src)?.[1]
+    const pre = id ? staticMedia[id] : undefined
+    if (id && pre && q === pre.q && pre.w.includes(w)) return `/m/u-${id}-${w}-${q}.webp`
+    return `${q ? src.replace(/q=\d+/, `q=${q}`) : src}&w=${w}`
+  }
   const m = MEDIA.exec(src)
-  return m ? `/api/media/${m[1]}.webp?w=${w}` : src
+  if (!m) return src
+  // Photos d'en-tête : variantes déjà fabriquées à la compilation (scripts/prebuild-media.mjs), servies par le réseau de diffusion
+  const pre = staticMedia[m[1]]
+  if (pre && q === pre.q && pre.w.includes(w)) return `/m/${m[1]}-${w}-${q}.webp`
+  return `/api/media/${m[1]}.webp?w=${w}${q ? `&q=${q}` : ''}`
 }
+
+// Miniature floue d'une photo d'en-tête (fabriquée à la compilation) : fond du hero en attendant la vraie photo. Vide si la photo n'en a pas.
+export const lqipOf = (src: string) => {
+  const id = MEDIA.exec(src)?.[1] ?? UNSPLASH.exec(src)?.[1]
+  return (id && staticMedia[id]?.lqip) || ''
+}
+
+// Image vide (1 pixel transparent) envoyée à la place d'une photo chargée plus tard (voir la directive v-lazyimg)
+export const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=='
+
+// Plusieurs largeurs d'une même image (attribut srcset) : le navigateur choisit la plus petite qui suffit à l'écran.
+// Une image fixe du site (dossier public) n'a pas de variantes : pas de srcset.
+export const srcsetOf = (src: string, widths: number[], q?: number) =>
+  src.includes('images.unsplash.com') || MEDIA.test(src) ? widths.map(w => `${sized(src, w, q)} ${w}w`).join(', ') : undefined
 
 export const photos = {
   // Maybach S-Class, format paysage, voiture à gauche (Pexels, licence libre) : même cadrage que le visuel validé
@@ -77,7 +106,7 @@ export const imageSlots: ImageSlot[] = [
   { key: 'menu.events', group: 'Menu plein écran', label: 'Aperçu « Événements »', where: 'Survol du lien Événements', def: photos.events, hint: 'Format paysage, 1000 px minimum' },
   { key: 'menu.about', group: 'Menu plein écran', label: 'Aperçu « À propos »', where: 'Survol du lien À propos', def: photos.chauffeur, hint: 'Format paysage, 1000 px minimum' },
   { key: 'menu.price', group: 'Menu plein écran', label: 'Aperçu « Tarifs »', where: 'Survol du lien Tarifs', def: photos.night, hint: 'Format paysage, 1000 px minimum' },
-  { key: 'logo.dark', group: 'Logo et partage', label: 'Logo sur fond sombre', where: 'En-tête, menu, écran d’intro et espace de gestion', def: '/img/logo-light.svg', hint: 'SVG ou PNG transparent, lettres claires, environ 5 fois plus large que haut' },
+  { key: 'logo.dark', group: 'Logo et partage', label: 'Logo sur fond sombre', where: 'En-tête, menu, transition entre les pages et espace de gestion', def: '/img/logo-light.svg', hint: 'SVG ou PNG transparent, lettres claires, environ 5 fois plus large que haut' },
   { key: 'logo.light', group: 'Logo et partage', label: 'Logo sur fond clair', where: 'Pied de page, bloc « Tonga soa » et page de connexion', def: '/img/logo.svg', hint: 'SVG ou PNG transparent, lettres foncées, environ 5 fois plus large que haut' },
   { key: 'seo.share', group: 'Logo et partage', label: 'Image de partage', where: 'Aperçu du lien sur WhatsApp, Facebook et Google', def: '/img/baobabs.jpg', hint: 'Paysage 1200 × 630 px' },
   { key: 'login.bg', group: 'Logo et partage', label: 'Fond de la page de connexion', where: 'Page de connexion de cet espace de gestion', def: photos.hero, hint: wide }

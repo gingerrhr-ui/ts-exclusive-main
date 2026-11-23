@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { photos, serviceImages, sized } from '~/utils/images'
 const img = useImg()
+// Le logo de l'en-tête est demandé dès le début du HTML (il est visible au premier affichage)
+useHead({ link: [{ rel: 'preload', as: 'image', href: img('logo.dark'), fetchpriority: 'high' }] })
 
 const { lang, m, lp, otherPath } = useLang()
 const { data: content } = await useContent()
@@ -19,6 +21,8 @@ onMounted(() => {
     progress.value = max > 0 ? Math.min(1, window.scrollY / max) : 0
   }
   on()
+  // Les scripts arrivent après l'affichage : un appui sur le bouton du menu avant leur arrivée (repéré dans le <head>) ouvre le menu maintenant
+  if ((window as any).__tsMenu) open.value = true
   window.addEventListener('scroll', on, { passive: true })
   const esc = (e: KeyboardEvent) => e.key === 'Escape' && (open.value = false)
   window.addEventListener('keydown', esc)
@@ -60,7 +64,7 @@ const fleetItems = computed(() => m.value.menu.fleetItems.map(label => ({ label,
 <template>
   <header class="ts-header" :class="{ scrolled }">
     <div class="ts-wrap row">
-      <NuxtLink :to="lp('/')" class="ts-brand" aria-label="TS EXCLUSIVE"><img :src="img('logo.dark')" :alt="m.common.logoAlt" width="267" height="48"></NuxtLink>
+      <NuxtLink :to="lp('/')" class="ts-brand" aria-label="TS EXCLUSIVE"><img :src="img('logo.dark')" :alt="m.common.logoAlt" width="267" height="48" fetchpriority="high"></NuxtLink>
       <div class="ts-tools">
         <NuxtLink :to="otherPath" class="ts-link" :lang="lang === 'fr' ? 'en' : 'fr'" :hreflang="lang === 'fr' ? 'en' : 'fr'" :aria-label="lang === 'fr' ? 'EN – English' : 'FR – Français'">{{ lang === 'fr' ? 'EN' : 'FR' }}</NuxtLink>
         <NuxtLink :to="lp('/contact')" class="ts-btn sm hide-m">{{ m.nav.quote }}</NuxtLink>
@@ -72,7 +76,7 @@ const fleetItems = computed(() => m.value.menu.fleetItems.map(label => ({ label,
 
   <div class="ts-menu" :class="{ open }" :aria-hidden="!open" role="dialog" aria-label="Menu">
     <div class="top">
-      <NuxtLink :to="lp('/')" class="ts-brand"><img :src="img('logo.dark')" alt="TS EXCLUSIVE" width="267" height="48"></NuxtLink>
+      <NuxtLink :to="lp('/')" class="ts-brand"><img :src="img('logo.dark')" alt="TS EXCLUSIVE" width="267" height="48" loading="lazy" decoding="async"></NuxtLink>
       <button class="ts-burger is-close" type="button" :aria-label="m.nav.close" @click="open = false"><i /><i /></button>
     </div>
     <div class="body">

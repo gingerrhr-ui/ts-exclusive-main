@@ -1,9 +1,12 @@
 <script setup lang="ts">
+import robotoFont from '~/assets/fonts/roboto-latin.woff2?url'
 const { data: settings } = await useSettings()
 await useTexts()
 await useImages()
 const img = useImg()
 const { m, lp, lang } = useLang()
+// La police principale est demandée dès le HTML (sinon le navigateur ne la découvre qu'en lisant le CSS)
+useHead({ link: [{ rel: 'preload', href: robotoFont, as: 'font', type: 'font/woff2', crossorigin: 'anonymous' }] })
 const socials = computed(() => [
   { k: 'instagram', label: 'Instagram', href: settings.value.instagram },
   { k: 'facebook', label: 'Facebook', href: settings.value.facebook },
@@ -18,8 +21,7 @@ const toTop = () => {
 
 <template>
   <div class="ts">
-    <div class="ts-curtain" aria-hidden="true"><img :src="img('logo.dark')" alt="" width="280" height="50"><i /></div>
-    <div class="ts-wipe" aria-hidden="true"><img :src="img('logo.dark')" alt="" width="200" height="36"></div>
+    <div class="ts-wipe" aria-hidden="true"><img v-lazyimg="{ src: img('logo.dark'), idle: true }" :src="BLANK" alt="" width="200" height="36"></div>
     <SiteHeader />
     <CustomCursor />
     <main><slot /></main>
@@ -51,7 +53,7 @@ const toTop = () => {
             </ul>
           </div>
           <div class="mark">
-            <img :src="img('logo.light')" :alt="m.common.logoAlt" width="230" height="41">
+            <img v-lazyimg="{ src: img('logo.light') }" :src="BLANK" :alt="m.common.logoAlt" width="230" height="41">
             <p class="ts-thanks">{{ m.home.thanks }}</p>
           </div>
         </div>

@@ -19,7 +19,7 @@ const go = (d: number) => { if (len.value) i.value = (i.value + d + len.value) %
     </div>
     <div class="stage">
       <Transition name="swap" mode="out-in">
-        <img :key="cur.id" :src="cur.image" :alt="cur.name" loading="lazy" decoding="async">
+        <img :key="cur.id" v-lazyimg="{ src: cur.image }" :src="BLANK" :alt="cur.name" decoding="async">
       </Transition>
     </div>
     <div class="cap">
