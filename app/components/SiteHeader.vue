@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { photos, serviceImages, sized } from '~/utils/images'
+const img = useImg()
 
 const { lang, m, lp, otherPath } = useLang()
 const { data: content } = await useContent()
@@ -36,9 +37,9 @@ watch(open, (v) => {
 watch(() => route.fullPath, () => { open.value = false })
 
 const imgOf = (key: string) => {
-  if (key.startsWith('s:')) return serviceImages[key.slice(2)] || photos.night
+  if (key.startsWith('s:')) { const slug = key.slice(2); return content.value.services.find(s => s.slug === slug)?.image || serviceImages[slug] || photos.night }
   if (key.startsWith('d:')) return content.value.destinations.find(d => d.slug === key.slice(2))?.image || photos.baobabsRoad
-  return ({ fleet: photos.hero, exp: photos.airport, corp: photos.hotel, events: photos.events, about: photos.chauffeur, price: photos.night } as any)[key] || photos.hero
+  return img('menu.' + key)
 }
 const previewKeys = computed(() => [
   ...content.value.services.map(s => 's:' + s.slug),
@@ -59,9 +60,9 @@ const fleetItems = computed(() => m.value.menu.fleetItems.map(label => ({ label,
 <template>
   <header class="ts-header" :class="{ scrolled }">
     <div class="ts-wrap row">
-      <NuxtLink :to="lp('/')" class="ts-brand" aria-label="TS EXCLUSIVE"><img src="/img/logo-light.svg" alt="TS EXCLUSIVE Executive & Private Mobility" width="256" height="48"></NuxtLink>
+      <NuxtLink :to="lp('/')" class="ts-brand" aria-label="TS EXCLUSIVE"><img :src="img('logo.dark')" :alt="m.common.logoAlt" width="267" height="48"></NuxtLink>
       <div class="ts-tools">
-        <NuxtLink :to="otherPath" class="ts-link" :aria-label="lang === 'fr' ? 'English' : 'Français'">{{ lang === 'fr' ? 'EN' : 'FR' }}</NuxtLink>
+        <NuxtLink :to="otherPath" class="ts-link" :lang="lang === 'fr' ? 'en' : 'fr'" :hreflang="lang === 'fr' ? 'en' : 'fr'" :aria-label="lang === 'fr' ? 'EN – English' : 'FR – Français'">{{ lang === 'fr' ? 'EN' : 'FR' }}</NuxtLink>
         <NuxtLink :to="lp('/contact')" class="ts-btn sm hide-m">{{ m.nav.quote }}</NuxtLink>
         <button class="ts-burger" type="button" :aria-expanded="open" :aria-label="m.nav.menu" @click="open = true"><i /><i /><i /></button>
       </div>
@@ -71,14 +72,14 @@ const fleetItems = computed(() => m.value.menu.fleetItems.map(label => ({ label,
 
   <div class="ts-menu" :class="{ open }" :aria-hidden="!open" role="dialog" aria-label="Menu">
     <div class="top">
-      <NuxtLink :to="lp('/')" class="ts-brand"><img src="/img/logo-light.svg" alt="TS EXCLUSIVE" width="256" height="48"></NuxtLink>
+      <NuxtLink :to="lp('/')" class="ts-brand"><img :src="img('logo.dark')" alt="TS EXCLUSIVE" width="267" height="48"></NuxtLink>
       <button class="ts-burger is-close" type="button" :aria-label="m.nav.close" @click="open = false"><i /><i /></button>
     </div>
     <div class="body">
       <div class="cols" @mouseleave="hover = ''">
         <div class="group">
           <h4 class="reveal-i" :style="{ '--i': 0 }">{{ m.menu.services }}</h4>
-          <NuxtLink v-for="(s, n) in content.services" :key="s.id" class="reveal-i" :style="{ '--i': n + 1 }" :to="lp('/services/' + s.slug)" @mouseenter="hover = 's:' + s.slug">{{ s.title }}</NuxtLink>
+          <NuxtLink v-for="(s, n) in content.services" :key="s.id" class="reveal-i" :class="{ apart: s.apart }" :style="{ '--i': n + 1 }" :to="lp('/services/' + s.slug)" @mouseenter="hover = 's:' + s.slug">{{ s.title }}</NuxtLink>
         </div>
         <div class="group">
           <h4 class="reveal-i" :style="{ '--i': 2 }">{{ m.menu.fleet }}</h4>
@@ -99,8 +100,8 @@ const fleetItems = computed(() => m.value.menu.fleetItems.map(label => ({ label,
     </div>
     <div class="foot">
       <a :href="waLink(settings.whatsapp)" target="_blank" rel="noopener">WhatsApp</a>
-      <a :href="`mailto:${settings.email}`">{{ settings.email }}</a>
-      <span>{{ settings.phone }}</span>
+      <a v-if="settings.email" :href="`mailto:${settings.email}`">{{ settings.email }}</a>
+      <span v-if="settings.phone">{{ settings.phone }}</span>
       <NuxtLink :to="otherPath">{{ lang === 'fr' ? 'English' : 'Français' }}</NuxtLink>
     </div>
   </div>

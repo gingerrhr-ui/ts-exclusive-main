@@ -1,6 +1,6 @@
 /* ============ Refonte 7 : modèle validé par le client (type « Detailing ») ============
    Fonds marine très sombres, titres fins en capitales espacées, tuiles numérotées presque droites,
-   bloc clair, pied de page clair. L'accent est le bleu acier : pas de doré mis en avant.
+   bloc clair, pied de page clair. Couleurs du logo : bleu marine, bleu acier et or (l'or est accentué en fin de feuille).
    Cette feuille passe après site / site2 / site3 et remplace leurs formes arrondies. */
 
 /* Variables posées sur .ts (et non :root) pour ne jamais être écrasées par l'administration */
@@ -10,13 +10,15 @@
   --slab: 'Roboto Slab', Georgia, serif;
   --script: 'Cormorant Garamond', Georgia, serif;
   --steel: #8aa4bd;
-  --steel-d: #4b7096;
+  --steel-d: #426788;
   --mist: #a7b5c6;
   --fog: #c9d2de;
   --slate: #33465e;
   --cloud: #e1e6ed;
   --off: #e1e6ed;
   --champ: #8aa4bd;
+  /* Touche dorée : discrète, en détail (filets, numéros, boutons d'action), jamais en grand aplat */
+  --gold: #c9a45c; --gold-l: #e3cb92; --gold-d: #a07a30;
   /* Coins : à peine adoucis. Une seule valeur à changer pour tout le site (0 = angles droits) */
   --r-s: 4px; --r-m: 6px; --r-l: 8px; --r-xl: 0px;
   --r-tile: 8px; --r-btn: 6px;
@@ -103,18 +105,7 @@
   font-size: clamp(2.6rem, 5.4vw, 6rem); margin: 0 0 clamp(16px, 1.8vw, 26px); color: #fff; text-shadow: 0 2px 40px rgba(0, 0, 0, .35);
 }
 .ts-hero h1.ts-display em { display: inline; font-style: normal; color: #cfe0f1; padding-left: 0; }
-.ts-hero > .lead { position: absolute; z-index: 3; left: max(var(--gut), calc((100% - 1560px) / 2 + var(--gut))); bottom: clamp(150px, 21vh, 220px); margin: 0; max-width: 30ch; text-align: left; font-family: var(--slab); font-weight: 300; font-size: clamp(.88rem, 1vw, 1rem); line-height: 1.8; letter-spacing: .02em; color: #fff; opacity: .82; animation: rise 1.2s var(--ease) calc(var(--intro) + 1.1s) both; }
 .ts-hero .cta { justify-content: flex-end; margin-top: clamp(22px, 2.4vw, 34px); }
-.ts-hero .offer {
-  align-self: stretch; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 18px;
-  margin-left: clamp(22px, 2.6vw, 42px); padding-left: clamp(22px, 2.6vw, 42px); border-left: 1px solid rgba(255, 255, 255, .3);
-  color: var(--steel); animation: rise 1.2s var(--ease) calc(var(--intro) + 1.1s) both;
-}
-.ts-hero .offer span { writing-mode: vertical-rl; transform: rotate(180deg); font: 500 11px/1 var(--sans); letter-spacing: .34em; text-transform: uppercase; }
-.ts-hero .offer .ar { position: relative; width: 28px; height: 1px; background: currentColor; transition: transform .6s var(--ease); }
-.ts-hero .offer .ar::after { content: ''; position: absolute; left: 0; top: -3px; width: 7px; height: 7px; border-left: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(45deg); }
-.ts-hero .offer:hover { color: #fff; }
-.ts-hero .offer:hover .ar { transform: translateX(-8px); }
 .ts-scroll { display: none; }
 .ts-hstats { padding-top: 26px; z-index: 3; }
 .ts-hstats::before { content: ''; position: absolute; left: var(--gut); right: var(--gut); top: 0; height: 1px; background: rgba(255, 255, 255, .2); }
@@ -123,12 +114,13 @@
 .ts-hstats .st { border-left-style: solid; border-left-color: rgba(255, 255, 255, .2); }
 
 /* ---------- Piliers : filet fin, icônes bleu acier, sur fond marine ---------- */
-.ts-pillars { background: var(--black); color: #fff; padding: 0 0 clamp(36px, 5vw, 72px); border: 0; }
-.ts-pillars .ts-wrap.grid5 { margin-inline: auto; padding-inline: var(--gut); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.ts-pillars { background: var(--black); color: #fff; padding: clamp(8px, 2vw, 24px) 0 clamp(36px, 5vw, 72px); border: 0; }
+.ts-pillars .lead { max-width: 64ch; margin: 0 auto clamp(30px, 4vw, 56px); text-align: center; font-family: var(--slab); font-weight: 300; font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.85; letter-spacing: .01em; color: rgba(255, 255, 255, .86); }
+.ts-pillars .ts-wrap.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: auto; padding-inline: var(--gut); background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
 .ts-pillars .it, .ts-pillars .it:first-child { border-radius: 0; border-top: 1px solid rgba(255, 255, 255, .16); border-right: 1px solid rgba(255, 255, 255, .1); padding: clamp(26px, 3vw, 40px) 16px 8px; }
 .ts-pillars .it:last-child { border-right: 0; }
 .ts-pillars .it svg { color: var(--steel); }
-.ts-pillars h4 { font-weight: 500; letter-spacing: .24em; color: #fff; }
+.ts-pillars h2 { font-weight: 500; letter-spacing: .24em; color: #fff; }
 .ts-pillars p { font-family: var(--slab); font-weight: 300; color: rgba(255, 255, 255, .62); opacity: 1; }
 
 /* ---------- Sections : à plat, coins droits, alternance sombre / clair ---------- */
@@ -173,26 +165,29 @@
 .ts-tile:hover .bgimg { scale: 1.06; }
 
 /* 01 : grande tuile bleu acier, photo à droite fondue dans la couleur */
-.ts-tile.accent, .ts-tile.wide { background: linear-gradient(115deg, #3d6184 0%, var(--steel-d) 52%, #6f92b3 100%); min-height: clamp(250px, 23vw, 340px); }
-.ts-tile.wide { grid-column: 1 / -1; margin-top: var(--tg); background: linear-gradient(115deg, #17304f 0%, #2d5075 55%, #4b7096 100%); }
+.ts-tile.accent, .ts-tile.wide { background: linear-gradient(115deg, #3d6184 0%, var(--steel-d) 52%, #6f92b3 100%); min-height: clamp(280px, 25vw, 360px); }
+.mosaic-rest { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: var(--tg); }
+.mosaic-g + .mosaic-rest { margin-top: var(--tg); }
+.ts-tile.wide { background: linear-gradient(115deg, #17304f 0%, #2d5075 55%, #4b7096 100%); }
+.ts-tile.wide:nth-child(even) { background: linear-gradient(115deg, #33465e 0%, #3f6489 60%, #6f92b3 100%); }
 .ts-tile.accent .bgimg, .ts-tile.wide .bgimg { inset: 0 0 0 auto; width: 54%; }
 .ts-tile.accent .bgimg, .ts-tile.wide .bgimg { mix-blend-mode: luminosity; opacity: .92; }
 .ts-tile.accent .bgimg img, .ts-tile.wide .bgimg img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 58%); mask-image: linear-gradient(90deg, transparent 0, #000 58%); }
-.ts-tile.accent .txt, .ts-tile.wide .txt { max-width: min(46%, 380px); }
+.ts-tile.accent .txt, .ts-tile.wide .txt { max-width: min(48%, 400px); }
 /* 02 : tuile filaire avec dessin au trait */
-.ts-tile.line { background: transparent; border: 1px solid rgba(138, 164, 189, .5); min-height: clamp(300px, 31vw, 450px); }
+.ts-tile.line { background: transparent; border: 1px solid rgba(138, 164, 189, .5); min-height: clamp(340px, 34vw, 480px); }
 .ts-tile.line .art { position: absolute; right: 6%; bottom: 6%; width: 64%; height: auto; color: var(--steel); opacity: .5; stroke-width: .45; transition: transform 1.2s var(--ease), opacity .8s; }
 .ts-tile.line:hover .art { transform: translate(-6px, -6px) scale(1.04); opacity: .85; }
 /* 03 : gris bleu, photo en pied de tuile */
-.ts-tile.mist { background: var(--mist); color: var(--navy); min-height: clamp(330px, 34vw, 490px); }
+.ts-tile.mist { background: var(--mist); color: var(--navy); min-height: clamp(360px, 37vw, 520px); }
 .ts-tile.mist .num { color: rgba(255, 255, 255, .7); }
 .ts-tile.mist .bgimg { inset: auto 0 0 0; height: 46%; mix-blend-mode: multiply; }
 .ts-tile.mist .bgimg img { filter: grayscale(.7) contrast(1.08); -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 42%); mask-image: linear-gradient(180deg, transparent 0, #000 42%); }
 /* 04 : clair */
-.ts-tile.fog { background: var(--fog); color: var(--navy); min-height: clamp(270px, 29vw, 410px); }
+.ts-tile.fog { background: var(--fog); color: var(--navy); min-height: clamp(320px, 33vw, 460px); }
 .ts-tile.fog .num { color: rgba(12, 38, 70, .3); }
 /* 05 : ardoise */
-.ts-tile.slate { background: var(--slate); min-height: clamp(210px, 22vw, 320px); }
+.ts-tile.slate { background: var(--slate); min-height: clamp(260px, 26vw, 360px); }
 
 /* ---------- Bloc clair : flotte (06/07), à propos, téléphone ---------- */
 .ts-duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tg); align-items: start; }
@@ -208,7 +203,7 @@
 .chev { display: block; width: 8px; height: 8px; border-top: 1.5px solid currentColor; border-right: 1.5px solid currentColor; }
 .chev.r { transform: rotate(45deg) translate(-1px, 1px); }
 .chev.l { transform: rotate(-135deg) translate(-1px, 1px); }
-.ts-tile.fleet .stage { position: absolute; left: 0; right: 0; top: 36%; bottom: 74px; display: grid; place-items: center; padding: 0 5%; z-index: 0; }
+.ts-tile.fleet .stage { position: absolute; left: 0; right: 0; top: 36%; bottom: 96px; display: grid; place-items: center; padding: 0 5%; z-index: 0; }
 .ts-tile.fleet .stage img { width: 100%; max-height: 100%; object-fit: contain; }
 .ts-tile.fleet.is-dark .stage { mix-blend-mode: screen; }
 .ts-tile.fleet.is-light .stage { mix-blend-mode: multiply; }
@@ -276,7 +271,7 @@
 .ts-footer .soc a { width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid rgba(12, 38, 70, .35); border-radius: var(--r-s); color: var(--navy); transition: background .4s var(--ease), color .4s var(--ease), border-color .4s; }
 .ts-footer .soc a.txt { width: auto; padding: 0 14px; font: 500 10px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 .ts-footer .soc a:hover { background: var(--navy); border-color: var(--navy); color: #fff; }
-.ts-footer h4 { color: var(--steel-d); font-weight: 500; letter-spacing: .3em; }
+.ts-footer h2 { color: var(--steel-d); font-weight: 500; letter-spacing: .3em; }
 .ts-footer li { font-family: var(--slab); font-weight: 300; font-size: 13px; opacity: .8; }
 .ts-footer li a:hover { color: var(--steel-d); opacity: 1; }
 .ts-footer .mark { justify-self: end; text-align: right; }
@@ -301,17 +296,17 @@
   .ts-tile.fleet { min-height: 460px; }
   .ts-hero .in { padding-top: 120px; }
   .ts-hero .copy { max-width: none; flex: 1; }
-  .ts-hero .bg img { object-position: 22% 55%; }
+  /* photo moins agrandie et centrée sur le chauffeur (milieu de l'image) ; le bas se fond dans le noir sous les chiffres */
+  .ts-hero .bg { inset: 0 0 auto 0; height: 80%; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%); mask-image: linear-gradient(180deg, #000 72%, transparent 100%); }
+  .ts-hero .bg img { top: -3%; height: 106%; object-position: 54% 30%; }
   .ts-hero .tint { opacity: .8; }
-  .ts-hero::after { background: linear-gradient(180deg, rgba(7, 24, 46, .82) 0%, rgba(7, 24, 46, .5) 30%, rgba(7, 24, 46, .1) 52%, rgba(7, 24, 46, .86) 84%, var(--black) 100%); }
+  .ts-hero::after { background: linear-gradient(180deg, rgba(7, 24, 46, .74) 0%, rgba(7, 24, 46, .36) 28%, rgba(7, 24, 46, .06) 50%, rgba(7, 24, 46, .86) 84%, var(--black) 100%); }
 }
 @media (max-width: 700px) {
-  .ts-hero .cta, .ts-hero > .lead { display: none; }
+  .ts-hero .cta { display: none; }
   .ts-hero h1.ts-display { font-size: clamp(2.2rem, 11vw, 3.4rem); }
-  .ts-hero .offer { margin-left: 18px; padding-left: 18px; }
-  .ts-pillars .grid5 { grid-template-columns: repeat(2, 1fr); }
-  .ts-pillars .it { border-right: 0; }
-  .ts-pillars .it:last-child { grid-column: 1 / 3; }
+  .ts-pillars .ts-wrap.grid3 { grid-template-columns: 1fr; }
+  .ts-pillars .it, .ts-pillars .it:first-child { border-right: 0; }
   .ts-tile .go { opacity: 1; transform: none; }
   .ts-tile.accent .bgimg, .ts-tile.wide .bgimg { width: 100%; opacity: .32; }
   .ts-tile.accent .txt, .ts-tile.wide .txt, .ts-tile.about .txt { max-width: 100%; }
@@ -327,3 +322,245 @@
 @media (prefers-reduced-motion: reduce) {
   .ts-tile, .ts-tile .bgimg, .swap-enter-active, .swap-leave-active { transition: none !important; }
 }
+
+/* ---------- Pages de service et à propos : textes finaux ---------- */
+.ts-lede { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.25rem, 2.1vw, 2.1rem); line-height: 1.3; }
+.ts-para { font-family: var(--slab); font-weight: 300; font-size: clamp(.98rem, 1.2vw, 1.1rem); line-height: 1.9; max-width: 62ch; opacity: .88; }
+.ts-detail .ts-split { align-items: start; }
+.ts-points li.has-d { display: grid; gap: 8px; justify-content: stretch; }
+.ts-points li.has-d span { font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
+.ts-points li.has-d small { text-align: left; max-width: 62ch; font-size: 13.5px; line-height: 1.8; }
+.ts-note { margin-top: 32px; padding-left: 20px; border-left: 1px solid var(--steel); font-family: var(--slab); font-weight: 300; font-size: 14px; line-height: 1.85; max-width: 60ch; opacity: .82; }
+.ts-closing { margin-top: clamp(48px, 6vw, 88px); padding-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid rgba(255, 255, 255, .2); display: grid; gap: 14px; justify-items: start; }
+.ts-closing .main { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.15rem, 1.9vw, 1.9rem); line-height: 1.35; max-width: 40ch; }
+.ts-closing .sub { font-family: var(--slab); font-weight: 300; font-size: 14px; line-height: 1.8; opacity: .72; max-width: 60ch; }
+.ts-closing .act { margin-top: 14px; }
+.ts-commit { max-width: 30ch; }
+.ts-endnote { margin-top: clamp(24px, 3vw, 40px); }
+.ts .ts-para + .ts-para, .ts .ts-lede + .ts-para { margin-top: 1.5em; }
+.ts .ts-lede { margin-bottom: .4em; }
+.ts-closing .ts-btn.solid { background: #fff; color: var(--navy); border-color: #fff; }
+.ts-closing .ts-btn.solid:hover { background: transparent; color: #fff; }
+
+/* ---------- Véhicules détourés (PNG / WebP transparents) : couleurs d'origine, ombre portée au sol ---------- */
+.ts-car.cut .vis img, .ts-car.cut.ts-black .vis img { mix-blend-mode: normal; -webkit-mask-image: none; mask-image: none; filter: drop-shadow(0 30px 28px rgba(0, 0, 0, .5)); }
+.ts-car.cut.ts-light .vis { background: none; }
+.ts-car.cut.ts-light .vis img { filter: drop-shadow(0 26px 26px rgba(7, 24, 46, .35)); }
+.ts-car.cut .vis::before { display: none; }
+.ts-tile.fleet.cut .stage { mix-blend-mode: normal; }
+.ts-tile.fleet.cut .stage img { filter: drop-shadow(0 22px 22px rgba(0, 0, 0, .5)); }
+.ts-tile.fleet.cut.is-light .stage img { filter: drop-shadow(0 18px 20px rgba(7, 24, 46, .3)); }
+/* Les véhicules détournés ne doivent plus recouvrir le texte : colonnes séparées, projecteur doux sans bord visible */
+@media (min-width: 901px) {
+  .ts-car.cut .info { grid-column: 1 / 5; }
+  .ts-car.cut .vis { grid-column: 5 / 13; }
+  .ts-car.cut:nth-child(even) .info { grid-column: 9 / 13; }
+  .ts-car.cut:nth-child(even) .vis { grid-column: 1 / 9; }
+}
+.ts-car.cut.ts-black .vis { background: radial-gradient(ellipse 58% 52% at 50% 64%, rgba(33, 84, 142, .55) 0%, rgba(12, 38, 70, .38) 48%, transparent 78%); }
+/* Fiche véhicule : accroche en capitales fines, description en Roboto Slab */
+.ts-car .tagline { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .06em; font-size: clamp(.9rem, 1.2vw, 1.1rem); line-height: 1.5; color: var(--steel); max-width: 34ch; }
+.ts-car.ts-light .tagline { color: var(--steel-d); }
+.ts-car .desc { font-family: var(--slab); font-weight: 300; font-size: 13.5px; line-height: 1.85; max-width: 46ch; opacity: .82; }
+
+/* =====================================================================
+   Version du 13 octobre : touche dorée, bouton « Voir les offres » visible,
+   boutons d'action des services, bloc conciergerie, blocs de la page Services
+   ===================================================================== */
+.ts ::selection { background: var(--gold); color: #0a1830; }
+
+/* ---------- Touche dorée (détails seulement) ---------- */
+.ts-header .ts-progress { background: var(--gold); }
+.ts-label::before { background: var(--gold); opacity: 1; }
+.ts-light .ts-label::before, .ts-cloud .ts-label::before { background: var(--gold-d); }
+.ts-rule2 i { opacity: .9; }
+.ts-rule2 i:first-child { background: linear-gradient(90deg, rgba(255, 255, 255, .1), var(--gold)); }
+.ts-rule2 i:last-child { background: linear-gradient(90deg, var(--gold), rgba(255, 255, 255, .1)); }
+.ts-light .ts-rule2 i:first-child, .ts-cloud .ts-rule2 i:first-child { background: linear-gradient(90deg, rgba(12, 38, 70, .1), var(--gold-d)); }
+.ts-light .ts-rule2 i:last-child, .ts-cloud .ts-rule2 i:last-child { background: linear-gradient(90deg, var(--gold-d), rgba(12, 38, 70, .1)); }
+.ts-hstats::before { background: linear-gradient(90deg, var(--gold), rgba(255, 255, 255, .22) 45%, rgba(255, 255, 255, .12)); }
+.ts-tile .num { color: var(--gold-l); }
+.ts-tile.mist .num, .ts-tile.fog .num { color: #705216; }
+.ts-menu .group h4 { color: var(--gold); }
+.ts-menu .group a.apart { color: var(--gold-l); opacity: .9; }
+.ts-car .brand { color: var(--gold); }
+.ts-car.ts-light .brand { color: #765616; }
+.ts-faq summary::after { color: var(--gold-d); }
+.ts-footer { box-shadow: inset 0 3px 0 var(--gold); }
+.ts-footer h2 { color: var(--gold-d); }
+
+/* ---------- Bouton « Voir les offres » : onglet doré, bien visible ---------- */
+.ts-hero .in.ts-wrap { padding-right: calc(var(--gut) + 92px); }
+.ts-hero .offer {
+  position: absolute; z-index: 5; top: clamp(112px, 15vh, 190px);
+  right: max(var(--gut), calc((100% - 1560px) / 2 + var(--gut)));
+  display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 22px 14px 16px;
+  border: 1px solid var(--gold); border-radius: var(--r-btn); background: rgba(7, 24, 46, .62);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: var(--gold-l);
+  animation: rise 1.2s var(--ease) calc(var(--intro) + 1.1s) both;
+  transition: background .5s var(--ease), color .5s var(--ease), border-color .5s var(--ease);
+}
+.ts-hero .offer .t { writing-mode: vertical-rl; transform: rotate(180deg); font: 500 12px/1 var(--sans); letter-spacing: .3em; text-transform: uppercase; white-space: nowrap; }
+.ts-hero .offer .ar { position: relative; width: 26px; height: 1px; background: currentColor; transition: transform .6s var(--ease); }
+.ts-hero .offer .ar::after { content: ''; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; transform: rotate(45deg); }
+.ts-hero .offer:hover { background: var(--gold); border-color: var(--gold); color: #0a1830; }
+.ts-hero .offer:hover .ar { transform: translateX(5px); }
+
+/* ---------- Tuiles de service : accroche percutante, phrase courte, bouton d'action visible ---------- */
+.ts-tile h3 a.stretch { color: inherit; }
+.ts-tile h3 a.stretch::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.ts-tile .hook { font-family: var(--sans); font-weight: 300; font-size: clamp(1rem, 1.4vw, 1.3rem); line-height: 1.35; letter-spacing: .01em; max-width: 24ch; margin-top: 16px; opacity: 1; }
+.ts-tile p.more { font-size: 12px; opacity: .9; margin-top: 12px; max-width: 32ch; }
+.ts-tile .cta {
+  position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 12px; margin-top: 22px; padding: 12px 16px;
+  border: 1px solid currentColor; border-radius: var(--r-btn); font: 500 10px/1.4 var(--sans); letter-spacing: .18em; text-transform: uppercase; text-align: left;
+  transition: background .45s var(--ease), color .45s var(--ease), border-color .45s var(--ease);
+}
+.ts-tile .cta .ts-arr { color: var(--gold-l); flex: none; }
+.ts-tile.mist .cta .ts-arr, .ts-tile.fog .cta .ts-arr { color: var(--gold-d); }
+.ts-tile .cta:hover { background: #fff; color: var(--navy); border-color: #fff; }
+.ts-tile.mist .cta:hover, .ts-tile.fog .cta:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+.ts-tile.accent .txt, .ts-tile.wide .txt { max-width: min(52%, 420px); }
+
+/* ---------- Bloc « service à part » : conciergerie privée VIP ---------- */
+.ts-concierge { position: relative; isolation: isolate; overflow: hidden; background: #050f1f; color: #fff; padding: clamp(72px, 9vw, 130px) 0; border-block: 1px solid rgba(201, 164, 92, .4); }
+.ts-concierge .bgimg { position: absolute; inset: 0; z-index: -1; }
+.ts-concierge .bgimg img { width: 100%; height: 100%; object-fit: cover; opacity: .2; filter: grayscale(.85) contrast(1.05); -webkit-mask-image: linear-gradient(90deg, transparent 10%, #000 90%); mask-image: linear-gradient(90deg, transparent 10%, #000 90%); }
+.ts-concierge .grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 100px); align-items: center; }
+.ts-concierge .ts-label.gold { color: var(--gold); }
+.ts-concierge .ts-title { margin: 18px 0 14px; font-size: clamp(1.9rem, 3.6vw, 3.4rem); }
+.ts-concierge .hook { font-family: var(--sans); font-weight: 300; font-size: clamp(1.15rem, 1.8vw, 1.7rem); line-height: 1.3; color: var(--gold-l); margin-bottom: 18px; }
+.ts-concierge .ts-para { max-width: 52ch; }
+.ts-concierge .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
+.ts-btn.gold { background: var(--gold); border-color: var(--gold); color: #0a1830; }
+.ts-btn.gold:hover { background: transparent; border-color: var(--gold); color: var(--gold-l); }
+.ts-concierge .items { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ts-concierge .items li { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border: 1px solid rgba(201, 164, 92, .35); border-radius: var(--r-tile); background: rgba(255, 255, 255, .03); font: 500 11px/1.55 var(--sans); letter-spacing: .14em; text-transform: uppercase; transition: border-color .5s var(--ease), background .5s var(--ease), transform .6s var(--ease); }
+.ts-concierge .items li i { flex: none; width: 7px; height: 7px; border: 1px solid var(--gold); transform: rotate(45deg); transition: background .5s; }
+.ts-concierge .items li:hover { border-color: var(--gold); background: rgba(201, 164, 92, .1); transform: translateY(-3px); }
+.ts-concierge .items li:hover i { background: var(--gold); }
+
+/* ---------- Page Services : un bloc de contenu par service ---------- */
+.ts-sblock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(36px, 5vw, 72px) 0; border-top: 1px solid rgba(255, 255, 255, .14); }
+.ts-sblock:first-child { border-top: 0; }
+.ts-sblock .media { aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-l); background: var(--dark); }
+.ts-sblock .media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(.5) contrast(1.05); transition: transform 2s var(--ease); }
+.ts-sblock:hover .media img { transform: scale(1.05); }
+.ts-sblock.flip .media { order: 2; }
+.ts-sblock .num { display: block; font-family: var(--sans); font-weight: 100; font-size: clamp(2.6rem, 4.6vw, 4.6rem); line-height: 1; color: var(--gold-l); }
+.ts-sblock h3 { font-family: var(--sans); font-weight: 300; text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.6rem, 2.8vw, 2.8rem); line-height: 1.12; margin: 10px 0 12px; }
+.ts-sblock h3 a { color: inherit; }
+.ts .ts-sblock .hook { font-family: var(--sans); font-weight: 300; font-size: clamp(1.05rem, 1.5vw, 1.35rem); line-height: 1.35; color: var(--steel); }
+.ts .ts-sblock .ts-para { margin-top: 16px; }
+.ts-sblock .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
+.ts-sblock .chips li { padding: 9px 14px; border: 1px solid rgba(255, 255, 255, .26); border-radius: var(--r-btn); font: 400 11px/1.3 var(--sans); letter-spacing: .08em; }
+.ts-sblock .act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.ts-sblock .ts-btn.solid, .ts-pagehero .ts-btn.solid { background: #fff; color: var(--navy); border-color: #fff; }
+.ts-sblock .ts-btn.solid:hover, .ts-pagehero .ts-btn.solid:hover { background: transparent; color: #fff; }
+.ts-sblock .ts-link { display: inline-flex; align-items: center; gap: 12px; color: var(--gold-l); }
+.ts-pagehero .hero-cta { margin-top: 26px; }
+.ts-marquee-dark { border-color: rgba(255, 255, 255, .2); }
+
+@media (max-width: 900px) {
+  .ts-concierge .grid, .ts-sblock { grid-template-columns: 1fr; }
+  .ts-sblock.flip .media { order: 0; }
+  .ts-concierge .items { grid-template-columns: 1fr; }
+}
+@media (max-width: 700px) {
+  .ts-hero .in.ts-wrap { padding-right: calc(var(--gut) + 62px); }
+  .ts-hero .offer { top: 104px; padding: 16px 10px 12px; gap: 12px; }
+  .ts-hero .offer .t { font-size: 10px; letter-spacing: .24em; }
+  .ts-tile .cta { width: 100%; justify-content: space-between; }
+}
+/* Tuiles 02 et 03 : le dessin au trait et la photo ne passent plus sous le bouton d'action */
+.ts-tile.line .art { right: 5%; bottom: 5%; width: 44%; opacity: .32; }
+.ts-tile.line .txt { padding-bottom: clamp(70px, 9vw, 130px); }
+.ts-tile.mist .bgimg { height: clamp(110px, 13vw, 190px); }
+.ts-tile.mist .txt { padding-bottom: clamp(110px, 13vw, 190px); }
+
+/* Parcours « L'expérience TS » : l'intérieur du rond se colore quand la ligne l'atteint */
+.ts-step::before { transition: background .6s var(--ease), border-color .6s var(--ease), box-shadow .6s var(--ease), transform .6s var(--ease); }
+.ts-step.is-on::before, .ts-step.is-on:hover::before { background: var(--navy); border-color: var(--navy); box-shadow: 0 0 0 5px rgba(201, 164, 92, .3); }
+
+/* Destinations : le bloc de droite est decale vers la gauche et ne depasse plus jamais de l ecran */
+@media (min-width: 901px) {
+  .ts-dest .in { grid-template-columns: minmax(0, 1fr) minmax(300px, 470px); gap: clamp(24px, 4vw, 80px); }
+  .ts-dest .side { justify-items: start; min-width: 0; margin-right: clamp(24px, 6vw, 130px); }
+}
+.ts-dest .mapcard { grid-template-columns: clamp(96px, 8vw, 128px); padding: 18px 22px; }
+.ts-dest .mapcard svg { width: clamp(96px, 8vw, 128px); height: auto; }
+.ts-dest .detail { max-width: none; width: 100%; min-width: 0; justify-self: start; }
+.ts-dest .detail h3 { font-size: clamp(1.7rem, 2.6vw, 2.8rem); line-height: 1.1; overflow-wrap: anywhere; }
+.ts-dest .detail p { overflow-wrap: anywhere; }
+
+/* =====================================================================
+   Version du 17 octobre : nouveau logo (bleu marine, bleu acier, or) et doré accentué.
+   Le ruban incliné acier + or du logo revient dans les repères du site (étiquettes, hero, pied de page).
+   ===================================================================== */
+.ts { --steel: #93acb9; }
+
+/* ---------- Ruban du logo : repère de section, hero, pied de page ---------- */
+.ts-label::before { width: 46px; height: 7px; opacity: 1; transform: skewX(-18deg); background: linear-gradient(90deg, var(--steel) 0 50%, var(--gold) 50% 100%); }
+.ts-light .ts-label::before, .ts-cloud .ts-label::before { background: linear-gradient(90deg, var(--steel-d) 0 50%, var(--gold) 50% 100%); }
+.ts-hero .copy::before { content: ''; display: block; margin: 0 0 clamp(18px, 2vw, 28px) auto; width: clamp(96px, 9vw, 150px); height: 10px; transform: skewX(-18deg); background: linear-gradient(90deg, var(--steel) 0 50%, var(--gold) 50% 100%); }
+.ts-footer { position: relative; box-shadow: none; }
+.ts-footer::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: linear-gradient(90deg, var(--steel) 0 34%, var(--gold) 34% 100%); }
+
+/* ---------- Titres : le mot mis en avant passe en or ---------- */
+.ts-title em, .ts-display em, h2 em, .ts-hero h1.ts-display em { color: var(--gold); }
+.ts-light .ts-title em, .ts-light h2 em { color: var(--gold-d); }
+.ts-rule2 span { color: var(--gold-l); }
+.ts-light .ts-rule2 span, .ts-cloud .ts-rule2 span { color: var(--navy); }
+
+/* ---------- Boutons d'action principaux en or (aplat), contour or au survol ---------- */
+.ts-header .ts-btn, .ts-hero .cta .ts-btn.solid, .ts-pagehero .ts-btn.solid, .ts-sblock .ts-btn.solid, .ts-closing .ts-btn.solid,
+.ts-mbar .ts-btn.solid, .ts-final .btns .ts-btn:first-child { background: var(--gold); border-color: var(--gold); color: #0a1830; }
+.ts-header .ts-btn:hover, .ts-hero .cta .ts-btn.solid:hover, .ts-pagehero .ts-btn.solid:hover, .ts-sblock .ts-btn.solid:hover, .ts-closing .ts-btn.solid:hover,
+.ts-mbar .ts-btn.solid:hover, .ts-final .btns .ts-btn:first-child:hover { background: transparent; border-color: var(--gold); color: var(--gold-l); }
+.ts-btn.gold { box-shadow: 0 10px 30px -14px rgba(201, 164, 92, .7); }
+.ts-btn .ts-arr { color: inherit; }
+.ts-more .ts-btn, .ts-dest .ts-btn:not(:hover) { border-color: rgba(201, 164, 92, .6); }
+.ts-more .ts-btn .ts-arr { color: var(--gold-l); }
+.ts-more .ts-btn:hover .ts-arr { color: inherit; }
+
+/* ---------- En-tête, hero, chiffres ---------- */
+.ts-header .ts-progress { height: 2px; }
+.ts-hero .offer { box-shadow: 0 0 0 1px rgba(201, 164, 92, .22), 0 14px 44px -12px rgba(201, 164, 92, .4); }
+.ts-hstats b { color: var(--gold-l); }
+.ts-hstats::before { height: 2px; }
+
+/* ---------- Piliers : icône et filet en or ---------- */
+.ts-pillars .it { position: relative; }
+.ts-pillars .it::before { content: ''; position: absolute; top: -1px; left: 50%; margin-left: -28px; width: 56px; height: 3px; background: var(--gold); }
+.ts-pillars .it svg { color: var(--gold); }
+
+/* ---------- Tuiles de service : bouton à contour or, filet d'or qui se trace au survol ---------- */
+.ts-tile::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--gold); transform: scaleX(0); transform-origin: left; transition: transform .8s var(--ease); z-index: 3; pointer-events: none; }
+.ts-tile:hover::after { transform: scaleX(1); }
+.ts-tile .cta { border-color: var(--gold); }
+.ts-tile.mist .cta, .ts-tile.fog .cta { border-color: var(--gold-d); }
+.ts-tile .cta:hover, .ts-tile.mist .cta:hover, .ts-tile.fog .cta:hover { background: var(--gold); border-color: var(--gold); color: #0a1830; }
+.ts-tile .cta:hover .ts-arr, .ts-tile.mist .cta:hover .ts-arr, .ts-tile.fog .cta:hover .ts-arr { color: #0a1830; }
+.ts-sblock .chips li { border-color: rgba(201, 164, 92, .5); }
+.ts-sblock { border-top-color: rgba(201, 164, 92, .28); }
+
+/* ---------- Parcours, carte, intro : l'or comme fil conducteur ---------- */
+.ts-path::after { background: linear-gradient(180deg, var(--gold-d), var(--gold)); }
+.ts-step::before { border-color: var(--gold-d); }
+.ts-step.is-on::before, .ts-step.is-on:hover::before { background: var(--gold); border-color: var(--gold-d); box-shadow: 0 0 0 5px rgba(201, 164, 92, .32); }
+.ts-step .tag { color: var(--gold-d); }
+.ts-dest .mapcard .pin.on { fill: var(--gold-l); }
+.ts-dest .mapcard .ring { stroke: var(--gold); }
+.ts-curtain i::after { background: var(--gold); }
+.ts-faq summary::after { color: var(--gold-d); }
+.ts-quote { border-top: 2px solid var(--gold); }
+.ts-footer li a:hover { color: var(--gold-d); }
+
+/* Tuile flotte : le véhicule monte pour ne plus passer sur le nom, la catégorie et « Toute la flotte » */
+.ts-tile.fleet .stage { top: 27%; bottom: clamp(132px, 11vw, 168px); }
+.ts-tile.fleet.cut .stage img { filter: drop-shadow(0 12px 14px rgba(0, 0, 0, .45)); }
+.ts-tile.fleet.cut.is-light .stage img { filter: drop-shadow(0 10px 12px rgba(7, 24, 46, .28)); }
+
+/* Accueil : trois chiffres clés (7j/7, 100 %, 24/7), trois colonnes sur grand écran, deux sur mobile */
+.ts-hstats { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .ts-hstats { grid-template-columns: repeat(2, 1fr); } }

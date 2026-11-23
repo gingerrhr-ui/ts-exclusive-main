@@ -1,6 +1,8 @@
 <script setup lang="ts">
 const { data: settings } = await useSettings()
 await useTexts()
+await useImages()
+const img = useImg()
 const { m, lp, lang } = useLang()
 const socials = computed(() => [
   { k: 'instagram', label: 'Instagram', href: settings.value.instagram },
@@ -16,8 +18,8 @@ const toTop = () => {
 
 <template>
   <div class="ts">
-    <div class="ts-curtain" aria-hidden="true"><img src="/img/logo-light.svg" alt="" width="280" height="64"><i /></div>
-    <div class="ts-wipe" aria-hidden="true"><img src="/img/logo-light.svg" alt="" width="200" height="46"></div>
+    <div class="ts-curtain" aria-hidden="true"><img :src="img('logo.dark')" alt="" width="280" height="50"><i /></div>
+    <div class="ts-wipe" aria-hidden="true"><img :src="img('logo.dark')" alt="" width="200" height="36"></div>
     <SiteHeader />
     <CustomCursor />
     <main><slot /></main>
@@ -27,11 +29,11 @@ const toTop = () => {
         <div class="top">
           <div class="soc">
             <a :href="waLink(settings.whatsapp)" target="_blank" rel="noopener" aria-label="WhatsApp"><Icon name="whatsapp" :size="18" /></a>
-            <a :href="`mailto:${settings.email}`" aria-label="Email"><Icon name="mail" :size="18" /></a>
+            <a v-if="settings.email" :href="`mailto:${settings.email}`" aria-label="Email"><Icon name="mail" :size="18" /></a>
             <a v-for="s in socials" :key="s.k" :href="s.href" target="_blank" rel="noopener" :aria-label="s.label" class="txt">{{ s.label }}</a>
           </div>
           <div class="col">
-            <h4>{{ m.footer.navigate }}</h4>
+            <h2>{{ m.footer.navigate }}</h2>
             <ul>
               <li><NuxtLink :to="lp('/services')">{{ m.footer.services }}</NuxtLink></li>
               <li><NuxtLink :to="lp('/flotte')">{{ m.footer.fleet }}</NuxtLink></li>
@@ -41,15 +43,15 @@ const toTop = () => {
             </ul>
           </div>
           <div class="col">
-            <h4>{{ m.footer.contact }}</h4>
+            <h2>{{ m.footer.contact }}</h2>
             <ul>
-              <li><a :href="`tel:${String(settings.phone || '').replace(/[^+\d]/g, '')}`">{{ settings.phone }}</a></li>
-              <li><a :href="`mailto:${settings.email}`">{{ settings.email }}</a></li>
-              <li>{{ settings.address }}</li>
+              <li v-if="settings.phone"><a :href="`tel:${String(settings.phone).replace(/[^+\d]/g, '')}`">{{ settings.phone }}</a></li>
+              <li v-if="settings.email"><a :href="`mailto:${settings.email}`">{{ settings.email }}</a></li>
+              <li v-if="settings.address">{{ settings.address }}</li>
             </ul>
           </div>
           <div class="mark">
-            <img src="/img/logo.svg" alt="TS EXCLUSIVE Executive & Private Mobility" width="230" height="53">
+            <img :src="img('logo.light')" :alt="m.common.logoAlt" width="230" height="41">
             <p class="ts-thanks">{{ m.home.thanks }}</p>
           </div>
         </div>
@@ -57,7 +59,7 @@ const toTop = () => {
           <span>© {{ new Date().getFullYear() }} TS EXCLUSIVE · {{ m.footer.place }}. {{ m.footer.rights }}</span>
           <span class="right">
             <a href="/admin">{{ m.footer.admin }}</a>
-            <button type="button" class="totop" :aria-label="lang === 'fr' ? 'Haut de page' : 'Back to top'" @click="toTop"><i /></button>
+            <button type="button" class="totop" :aria-label="m.footer.top" @click="toTop"><i /></button>
           </span>
         </div>
       </div>
