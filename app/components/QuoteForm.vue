@@ -26,6 +26,7 @@ if (route.query.service) {
 const sending = ref(false)
 const done = ref(false)
 const error = ref('')
+const confirmation = ref<HTMLElement>()
 
 async function submit() {
   error.value = ''
@@ -33,6 +34,10 @@ async function submit() {
   try {
     await $fetch('/api/quotes', { method: 'POST', body: { ...form, lang: lang.value } })
     done.value = true
+    // Le message est bien plus court que le formulaire : sans ce recentrage, le visiteur se retrouve sur le pied de page
+    await nextTick()
+    confirmation.value?.focus({ preventScroll: true })
+    confirmation.value?.scrollIntoView({ block: 'center' })
   } catch (e: any) {
     error.value = e?.data?.statusMessage || f.value.err
   } finally {
@@ -42,7 +47,7 @@ async function submit() {
 </script>
 
 <template>
-  <div v-if="done" class="ts-msg">
+  <div v-if="done" ref="confirmation" class="ts-msg" role="status" tabindex="-1">
     <h3 class="ts-subtitle" style="margin-bottom:8px">{{ f.okTitle }}</h3>
     {{ f.okText.replace('{name}', form.name) }}
   </div>
