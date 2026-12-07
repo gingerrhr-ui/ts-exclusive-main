@@ -7,7 +7,7 @@
 .ts {
   --serif: 'Roboto', 'Roboto Fallback', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --sans: 'Roboto', 'Roboto Fallback', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --slab: 'Roboto Slab', Georgia, serif;
+  --slab: 'Roboto Slab', 'Roboto Slab Fallback', Georgia, serif;
   --script: 'Cormorant Garamond', Georgia, serif;
   --steel: #8aa4bd;
   --steel-d: #426788;

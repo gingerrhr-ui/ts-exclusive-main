@@ -3,7 +3,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "nuxt build",
+    "build": "node scripts/prebuild-media.mjs && nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
@@ -15,6 +15,7 @@
     "nodemailer": "^10.0.15",
     "nuxt": "^4.5.2",
     "pg": "^8.23.1",
+    "sharp": "^0.35.5",
     "vue": "^3.5.43",
     "vue-router": "^5.3.1"
   },

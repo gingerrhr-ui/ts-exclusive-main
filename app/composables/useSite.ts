@@ -1,8 +1,17 @@
 import { messages, type Lang } from '~/i18n/messages'
 import { slotDefault, sized } from '~/utils/images'
 
+// Coordonnées affichées si l'API ou la base ne répond pas, pour que les liens de contact restent valides
+// (mêmes valeurs que le contenu de départ, voir server/plugins/init-db.ts)
+const contactDefaults = {
+  phone: '+261 34 90 706 65',
+  whatsapp: '261349070665',
+  email: 'antlyg@gmail.com',
+  address: 'Mandrosoa Ambohijatovo, Antananarivo 101, Lot II C 114 H'
+}
+
 export const useSettings = () =>
-  useFetch<Record<string, string>>('/api/settings', { key: 'settings', default: () => ({}) })
+  useFetch<Record<string, string>>('/api/settings', { key: 'settings', default: () => ({ ...contactDefaults }) })
 
 // Textes modifiés depuis l'admin (voir /admin/textes). Chargés une fois dans le layout.
 export const useTexts = () =>

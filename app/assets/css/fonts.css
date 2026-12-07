@@ -19,3 +19,9 @@
   descent-override: 25.5%;
   line-gap-override: 0%;
 }
+/* Idem pour Roboto Slab (texte courant) : environ 12 % plus large que Times New Roman, police serif présente partout. */
+@font-face {
+  font-family: 'Roboto Slab Fallback';
+  src: local('Times New Roman'), local('Liberation Serif'), local('Times');
+  size-adjust: 112.5%;
+}
