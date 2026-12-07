@@ -8,6 +8,34 @@ const pageRules = Object.fromEntries(publicPages.flatMap(p => [[p || '/', pageCa
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
   devtools: { enabled: false },
+  imports: {
+    imports: [
+      { name: 'useSettings', from: '~/composables/useSite' },
+      { name: 'useTexts', from: '~/composables/useSite' },
+      { name: 'useImages', from: '~/composables/useSite' },
+      { name: 'useImg', from: '~/composables/useSite' },
+      { name: 'useLang', from: '~/composables/useSite' },
+      { name: 'useContent', from: '~/composables/useSite' },
+      { name: 'waLink', from: '~/composables/useSite' },
+      { name: 'usePageSeo', from: '~/composables/useSite' },
+      { name: 'numberedServices', from: '~/utils/services' },
+      { name: 'apartService', from: '~/utils/services' },
+      { name: 'serviceNumber', from: '~/utils/services' },
+      { name: 'splitPoint', from: '~/utils/services' },
+      { name: 'paragraphsOf', from: '~/utils/services' },
+      { name: 'madagascar', from: '~/utils/madagascar' },
+      { name: 'sized', from: '~/utils/images' },
+      { name: 'lqipOf', from: '~/utils/images' },
+      { name: 'BLANK', from: '~/utils/images' },
+      { name: 'srcsetOf', from: '~/utils/images' },
+      { name: 'photos', from: '~/utils/images' },
+      { name: 'serviceImages', from: '~/utils/images' },
+      { name: 'imageSlots', from: '~/utils/images' },
+      { name: 'slotDefault', from: '~/utils/images' },
+      { name: 'prepareImage', from: '~/utils/prepareImage' },
+      { name: 'uploadImage', from: '~/utils/prepareImage' }
+    ]
+  },
   css: ['~/assets/css/fonts.css', '~/assets/css/site.css', '~/assets/css/site2.css', '~/assets/css/site3.css', '~/assets/css/site4.css'],
   // Les feuilles de style sont intégrées au HTML : aucune feuille externe ne bloque le premier affichage
   features: { inlineStyles: true },
